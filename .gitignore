@@ -1,0 +1,40 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# --- Node / Vite ---
+node_modules/
+web/dist/
+*.local
+
+# --- Secrets ---
+.env
+.env.*
+*.pem
+*.key
+
+# --- OS / IDE ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# --- Logs and recorded sessions ---
+*.log
+*.jsonl
+
+# --- Dev-only files (kept locally, not published) ---
+IMPLEMENTATION_PLAN.md
+MODULES_REPORT.md
+docs/
+tools/
+camera_test.py
+hand_tracking.py
+web/src/counter.js
+web/src/assets/
