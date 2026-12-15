@@ -1,0 +1,154 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #10131c;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#camera-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  object-fit: cover;
+}
+
+#hand-overlay {
+  z-index: 1;
+  pointer-events: none;
+}
+
+canvas {
+  display: block;
+  z-index: 1;
+}
+
+#three-canvas {
+  z-index: 2;
+}
+
+#interaction-cursor {
+  position: fixed;
+  z-index: 3;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #ffb84d;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#interaction-cursor[data-target-valid="true"] {
+  border-color: #00ff88;
+}
+
+#camera-status {
+  position: fixed;
+  z-index: 3;
+  top: 1rem;
+  left: 50%;
+  max-width: calc(100% - 2rem);
+  padding: 0.75rem 1rem;
+  transform: translateX(-50%);
+  border-radius: 0.5rem;
+  background: rgb(16 19 28 / 85%);
+  color: white;
+  font: 14px/1.4 system-ui, sans-serif;
+}
+
+#recording-controls {
+  position: fixed;
+  z-index: 4;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  max-height: 45vh;
+  overflow: auto;
+  padding: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 0.75rem;
+  background: rgb(16 19 28 / 90%);
+  color: white;
+  font: 13px/1.4 system-ui, sans-serif;
+}
+
+.recording-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#recording-controls button,
+#recording-condition,
+.replay-button {
+  position: relative;
+  min-height: 2rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 0.35rem;
+  background: #252b3b;
+  color: white;
+  font: inherit;
+}
+
+#recording-controls button:not(:disabled),
+.replay-button {
+  cursor: pointer;
+}
+
+#recording-controls button:disabled {
+  opacity: 0.55;
+}
+
+#replay-file {
+  position: absolute;
+  inset: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+  cursor: pointer;
+}
+
+.replay-button:focus-within,
+#recording-controls button:focus-visible,
+#recording-condition:focus-visible,
+.replay-button:focus-visible {
+  outline: 2px solid #00ff88;
+  outline-offset: 2px;
+}
+
+#recording-status {
+  margin-top: 0.5rem;
+}
+
+#metrics-output:not(:empty) {
+  margin-top: 0.5rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  #recording-controls {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.5rem;
+  }
+}

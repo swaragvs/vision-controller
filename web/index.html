@@ -1,0 +1,35 @@
+<div id="app"></div>
+<video id="camera-background" autoplay muted playsinline aria-hidden="true"></video>
+<canvas id="hand-overlay" aria-hidden="true"></canvas>
+<div id="interaction-cursor" aria-hidden="true" hidden></div>
+<div id="camera-status" role="status" aria-live="polite" hidden></div>
+<section id="recording-controls" aria-label="Hand tracking recording tools">
+  <div class="recording-actions">
+    <label for="recording-condition">Baseline condition</label>
+    <select id="recording-condition">
+      <option value="stationary-hand">Stationary hand</option>
+      <option value="stationary-pinch">Stationary pinch</option>
+      <option value="repeated-pinch-release">Repeated pinch/release</option>
+      <option value="slow-move">Slow move</option>
+      <option value="fast-move">Fast move</option>
+      <option value="hand-leaves-returns">Hand leaves/re-enters</option>
+      <option value="partial-occlusion">Partial occlusion</option>
+    </select>
+    <button id="recording-toggle" type="button">Start recording (R)</button>
+    <button id="cursor-tuning-toggle" type="button">Cursor tuning</button>
+    <button id="pinch-label-toggle" type="button" aria-pressed="false" disabled>
+      Pinch: open (P)
+    </button>
+    <button id="hand-label-toggle" type="button" aria-pressed="true" disabled>
+      Expected hand: visible (H)
+    </button>
+    <button id="recording-download" type="button" disabled>Download (D)</button>
+    <label class="replay-button">
+      Replay JSONL
+      <input id="replay-file" type="file" accept=".jsonl,.ndjson,.txt" multiple>
+    </label>
+  </div>
+  <p id="recording-status" role="status" aria-live="polite"></p>
+  <pre id="metrics-output" aria-live="polite"></pre>
+</section>
+<script type="module" src="/src/main.js"></script>
