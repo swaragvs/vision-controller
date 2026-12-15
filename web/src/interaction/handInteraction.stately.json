@@ -1,0 +1,159 @@
+{
+  "id": "handInteraction",
+  "initial": "IDLE",
+  "context": {
+    "frame": null,
+    "lock": null,
+    "pinchStart": null,
+    "resumeState": "GRABBED",
+    "recoveryReason": null,
+    "exitAction": null
+  },
+  "states": {
+    "IDLE": {
+      "on": {
+        "FRAME": [
+          {
+            "guard": "eventIsTracked",
+            "target": "HOVER",
+            "actions": "updateFrame"
+          },
+          {
+            "actions": "updateFrame"
+          }
+        ]
+      }
+    },
+    "HOVER": {
+      "on": {
+        "FRAME": [
+          {
+            "guard": "eventIsPinching",
+            "target": "ARMING",
+            "actions": "arm"
+          },
+          {
+            "guard": "eventIsUntracked",
+            "target": "IDLE",
+            "actions": "updateFrame"
+          },
+          {
+            "actions": "updateFrame"
+          }
+        ]
+      }
+    },
+    "ARMING": {
+      "after": {
+        "80": [
+          {
+            "guard": "contextCanGrab",
+            "target": "GRABBED",
+            "actions": "lockTarget"
+          },
+          {
+            "target": "HOVER"
+          }
+        ]
+      },
+      "on": {
+        "FRAME": [
+          {
+            "guard": "eventIsUntracked",
+            "target": "HOVER",
+            "actions": "updateFrame"
+          },
+          {
+            "guard": "eventReleasedPinch",
+            "target": "HOVER",
+            "actions": "updateFrame"
+          },
+          {
+            "actions": "updateFrame"
+          }
+        ]
+      }
+    },
+    "GRABBED": {
+      "entry": "lockTarget",
+      "on": {
+        "FRAME": [
+          {
+            "guard": "eventBreaksGrabLock",
+            "target": "RECOVERING",
+            "actions": "recoverFromGrabbed"
+          },
+          {
+            "guard": "eventReleasedPinch",
+            "target": "RECOVERING",
+            "actions": "releaseFromGrabbed"
+          },
+          {
+            "guard": "eventStartsDragging",
+            "target": "DRAGGING",
+            "actions": "markDragging"
+          },
+          {
+            "actions": "updateFrame"
+          }
+        ]
+      }
+    },
+    "DRAGGING": {
+      "on": {
+        "FRAME": [
+          {
+            "guard": "eventBreaksGrabLock",
+            "target": "RECOVERING",
+            "actions": "recoverFromDragging"
+          },
+          {
+            "guard": "eventReleasedPinch",
+            "target": "RECOVERING",
+            "actions": "releaseFromDragging"
+          },
+          {
+            "actions": "updateFrame"
+          }
+        ]
+      }
+    },
+    "RECOVERING": {
+      "after": {
+        "80": {
+          "guard": "releaseRecovery",
+          "target": "IDLE",
+          "actions": "finishRecovery"
+        },
+        "100": {
+          "guard": "trackingRecovery",
+          "target": "IDLE",
+          "actions": "finishRecovery"
+        }
+      },
+      "on": {
+        "FRAME": [
+          {
+            "guard": "resumeDragging",
+            "target": "DRAGGING",
+            "actions": "updateFrame"
+          },
+          {
+            "guard": "resumeGrabbed",
+            "target": "GRABBED",
+            "actions": "updateFrame"
+          },
+          {
+            "guard": "sameLockedHandReleased",
+            "target": "RECOVERING",
+            "reenter": true,
+            "actions": "releaseFromRecovery"
+          },
+          {
+            "actions": "updateFrame"
+          }
+        ]
+      }
+    }
+  }
+}
